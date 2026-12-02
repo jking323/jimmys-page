@@ -161,7 +161,16 @@
     /* HAND ROLLS */
     .rolls { background: var(--paper); }
     .rolls .rule { color: var(--oxblood); }
-    .rolls-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 22px; margin-top: 44px; }
+    .rolls-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 32px; }
+    .rolls-grid .soon { grid-column: 1 / -1; padding: 36px 32px; }
+    .price-bar { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-family: var(--caps); text-transform: uppercase; letter-spacing: .2em; font-size: .85rem; }
+    .price-bar span { padding: 14px 22px; border-right: 1px solid rgba(26,22,20,.25); }
+    .price-bar span:first-child { padding-left: 0; }
+    .price-bar .from { margin-left: auto; border-right: 0; padding-right: 0; color: var(--oxblood); }
+    .price-bar .from b { font-family: var(--script); font-weight: 400; font-size: 2.1rem; letter-spacing: 0; text-transform: none; margin-left: 6px; vertical-align: -4px; }
+    .wrap-row { display: flex; align-items: center; gap: 12px; }
+    .wrap-row .tags { margin: 0; }
+    .swatch-sm { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: inset 0 0 0 2px #FFFCF5; }
     .soon { background: var(--oxblood); color: var(--cream); border: 2px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -9px; padding: 40px 36px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .soon-k { font-family: var(--caps); font-weight: 500; letter-spacing: .4em; text-transform: uppercase; font-size: .8rem; color: var(--gold-light); }
     .soon h3 { font-family: var(--script); font-weight: 400; font-size: clamp(2.6rem, 6vw, 3.8rem); line-height: 1.1; padding: 4px 8px 8px; transform: rotate(-3deg); filter: drop-shadow(3px 3px 0 var(--ink)); }
@@ -170,7 +179,6 @@
     .soon .btn { margin-top: 24px; }
     .bundle { background: #FFFCF5; border: 1px solid var(--ink); display: flex; flex-direction: column; }
     .bundle .band-top { background: var(--oxblood); padding: 22px 14px 18px; text-align: center; border-bottom: 3px double var(--gold); position: relative; }
-    .bundle.natural .band-top { background: var(--maduro); }
     .bundle .band-top::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(201,161,74,.6); pointer-events: none; }
     .bundle .kind { font-family: var(--caps); font-weight: 500; font-size: .7rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-light); }
     .bundle h3 { font-family: var(--script); font-weight: 400; font-size: 2.5rem; line-height: 1.15; padding: 0 4px 4px; }
@@ -235,7 +243,8 @@
       .about-grid, .dn-grid, .visit-grid { grid-template-columns: 1fr; gap: 44px; }
       .brand-grid { grid-template-columns: 1fr 1fr; }
       .lounge-grid { grid-template-columns: 1fr 1fr; }
-      .rolls-grid { grid-template-columns: 1fr; }
+      .rolls-grid { grid-template-columns: 1fr 1fr; }
+      .price-bar .from { margin-left: 0; width: 100%; padding-left: 0; border-top: 1px solid rgba(26,22,20,.25); }
       .photo { max-width: 440px; margin: 0 auto; }
     }
     @media (max-width: 760px) {
@@ -254,6 +263,9 @@
       .brand-grid, .lounge-grid, .form, .rolls-grid { grid-template-columns: 1fr; }
       .form-card { padding: 26px 20px; }
       .wrapper-card { grid-template-columns: 1fr; }
+      .price-bar { display: grid; grid-template-columns: 1fr 1fr; font-size: .78rem; }
+      .price-bar span, .price-bar span:first-child { padding: 12px 0; border-right: 0; border-bottom: 1px solid rgba(26,22,20,.2); }
+      .price-bar .from { grid-column: 1 / -1; border: 0; }
     }
   </style>
 </head>
@@ -344,7 +356,7 @@
       <div class="rule center"><span></span></div>
       <p class="descriptor">Florida Hand Rolls &amp; Fine Cigars</p>
       <p class="addr">1220 W. New Haven Ave. · on old U.S. 192</p>
-      <p class="tagline">Florida hand rolls by the bundle. A short case of boutique cigars and the staples. And a lounge where the regulars know each other by name.</p>
+      <p class="tagline">Florida hand rolls in Connecticut, Habano, Maduro and Barberpole, by the stick or the bundle, from $7.50. A short case of boutique cigars and the staples. And a lounge where the regulars know each other by name.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="#hand-rolls">See the Hand Rolls</a>
         <a class="btn btn-line" href="#visit">Come See Us</a>
@@ -352,21 +364,48 @@
     </div>
   </header>
 
-  <div class="band">Florida hand rolls by the bundle · <a href="#cars">Cars &amp; Cigars</a> coming in the new year</div>
+  <div class="band">Florida hand rolls from $7.50 · <a href="#cars">Cars &amp; Cigars</a> coming in the new year</div>
 
   <section class="rolls" id="hand-rolls">
     <div class="wrap">
       <p class="label">The House Hand Rolls</p>
-      <h2 class="title">Florida Hand Rolls,<br />by the Bundle</h2>
+      <h2 class="title">Florida Hand Rolls,<br />Stick or Bundle</h2>
       <div class="rule"><span></span></div>
-      <p class="lede">Hand rolls are the heart of the shop. Grab a bundle to take home, or smoke one here in the lounge.</p>
+      <p class="lede">Hand rolls are the heart of the shop. Four wrappers in multiple sizes, sold by the stick or by the bundle. Take some home, or smoke one here in the lounge.</p>
+      <div class="price-bar">
+        <span>4 Wrappers</span><span>Multiple Sizes</span><span>Stick or Bundle</span><span class="from">From <b>$7.50</b></span>
+      </div>
       <div class="rolls-grid">
-        <article class="bundle natural reveal">
-          <div class="band-top"><div class="kind">The House Roll</div><h3 class="gold-text">Natural</h3></div>
+        <article class="bundle reveal">
+          <div class="band-top"><div class="kind">Hand Roll</div><h3 class="gold-text">Connecticut</h3></div>
           <div class="body">
-            <div class="tags"><span class="tag">Everyday</span><span class="tag">By the bundle</span></div>
-            <p>The house hand roll. Just tobacco, rolled by hand, priced to smoke every day. Take a bundle home or light one here.</p>
-            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
+            <div class="wrap-row"><span class="swatch-sm" style="background:#CDAA6E" aria-hidden="true"></span><div class="tags"><span class="tag">Mild</span><span class="tag">Creamy</span></div></div>
+            <p>The light, smooth one. An easy draw for mornings, first-timers, or a long sit in the lounge.</p>
+            <div class="meta"><span>By the stick or bundle</span></div>
+          </div>
+        </article>
+        <article class="bundle reveal">
+          <div class="band-top"><div class="kind">Hand Roll</div><h3 class="gold-text">Habano</h3></div>
+          <div class="body">
+            <div class="wrap-row"><span class="swatch-sm" style="background:#8A5A33" aria-hidden="true"></span><div class="tags"><span class="tag">Medium</span><span class="tag">Spice</span></div></div>
+            <p>A little more body and some pepper. The everyday hand roll for regular smokers.</p>
+            <div class="meta"><span>By the stick or bundle</span></div>
+          </div>
+        </article>
+        <article class="bundle reveal">
+          <div class="band-top"><div class="kind">Hand Roll</div><h3 class="gold-text">Maduro</h3></div>
+          <div class="body">
+            <div class="wrap-row"><span class="swatch-sm" style="background:#3B2516" aria-hidden="true"></span><div class="tags"><span class="tag">Medium–Full</span><span class="tag">Dark</span><span class="tag">Sweet</span></div></div>
+            <p>Dark wrapper with natural sweetness and depth. Start here if you like it full.</p>
+            <div class="meta"><span>By the stick or bundle</span></div>
+          </div>
+        </article>
+        <article class="bundle reveal">
+          <div class="band-top"><div class="kind">Hand Roll</div><h3 class="gold-text">Barberpole</h3></div>
+          <div class="body">
+            <div class="wrap-row"><span class="swatch-sm" style="background:repeating-linear-gradient(135deg,#CDAA6E 0 7px,#3B2516 7px 14px)" aria-hidden="true"></span><div class="tags"><span class="tag">Two wrappers</span><span class="tag">Striped</span></div></div>
+            <p>Two wrappers spiraled together for the classic stripe. Looks the part and smokes like both.</p>
+            <div class="meta"><span>By the stick or bundle</span></div>
           </div>
         </article>
         <aside class="soon reveal">
@@ -378,7 +417,7 @@
         </aside>
       </div>
       <div class="rolls-note">
-        <p>Want to try one first? Come in and we'll light one for you. Looking for something we don't have? Ask about a special order.</p>
+        <p>Not sure which wrapper? Come in and we'll light one for you. Looking for something we don't have? Ask about a special order.</p>
         <a class="btn btn-gold" href="#visit" data-subject="Hand-roll bundles">Ask about bundles</a>
       </div>
     </div>
@@ -394,7 +433,7 @@
         <p class="label">The Shop</p>
         <h2 class="title">Everybody's got<br />a seat here.</h2>
         <div class="rule"><span></span></div>
-        <p>Jimmy's is an old Florida hand-roll shop on an old Florida highway. <strong>The hand rolls come first</strong>: bundled and priced to smoke every day. Liquor-infused bundles are on the way.</p>
+        <p>Jimmy's is an old Florida hand-roll shop on an old Florida highway. <strong>The hand rolls come first</strong>: four wrappers, multiple sizes, by the stick or the bundle, priced to smoke every day. Liquor-infused bundles are on the way.</p>
         <p>Around them we keep a short case: boutique makers we believe in and the staples regulars count on. Then there's the lounge, where the regulars know each other by name and there's no such thing as a dumb question about tobacco. New to cigars? Start with a hand roll. Been smoking for 30 years? Pull up a chair and tell us about it.</p>
         <a class="btn btn-gold" href="#hand-rolls">Pick a Bundle</a>
       </div>
