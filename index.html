@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jimmy's Cigars</title>
-  <meta name="description" content="Jimmy's Cigars — an old Florida hand-roll shop on old U.S. 192 in West Melbourne, Fla. Hand-roll bundles, natural or infused with liquor, plus boutique cigars and the staples. Cars & Cigars coming in the new year." />
+  <meta name="description" content="Jimmy's Cigars — an old Florida hand-roll shop on old U.S. 192 in West Melbourne, Fla. Hand-roll bundles, boutique cigars and the staples. Cars & Cigars coming in the new year." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Oswald:wght@400;500;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -161,7 +161,13 @@
     /* HAND ROLLS */
     .rolls { background: var(--paper); }
     .rolls .rule { color: var(--oxblood); }
-    .rolls-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
+    .rolls-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 22px; margin-top: 44px; }
+    .soon { background: var(--oxblood); color: var(--cream); border: 2px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -9px; padding: 40px 36px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .soon-k { font-family: var(--caps); font-weight: 500; letter-spacing: .4em; text-transform: uppercase; font-size: .8rem; color: var(--gold-light); }
+    .soon h3 { font-family: var(--script); font-weight: 400; font-size: clamp(2.6rem, 6vw, 3.8rem); line-height: 1.1; padding: 4px 8px 8px; transform: rotate(-3deg); filter: drop-shadow(3px 3px 0 var(--ink)); }
+    .soon .rule { color: var(--gold); margin: 14px auto 18px; width: 100%; max-width: 220px; }
+    .soon p:not(.soon-k) { color: #E8D9BC; max-width: 460px; }
+    .soon .btn { margin-top: 24px; }
     .bundle { background: #FFFCF5; border: 1px solid var(--ink); display: flex; flex-direction: column; }
     .bundle .band-top { background: var(--oxblood); padding: 22px 14px 18px; text-align: center; border-bottom: 3px double var(--gold); position: relative; }
     .bundle.natural .band-top { background: var(--maduro); }
@@ -229,7 +235,7 @@
       .about-grid, .dn-grid, .visit-grid { grid-template-columns: 1fr; gap: 44px; }
       .brand-grid { grid-template-columns: 1fr 1fr; }
       .lounge-grid { grid-template-columns: 1fr 1fr; }
-      .rolls-grid { grid-template-columns: 1fr 1fr; }
+      .rolls-grid { grid-template-columns: 1fr; }
       .photo { max-width: 440px; margin: 0 auto; }
     }
     @media (max-width: 760px) {
@@ -338,7 +344,7 @@
       <div class="rule center"><span></span></div>
       <p class="descriptor">Florida Hand Rolls &amp; Fine Cigars</p>
       <p class="addr">1220 W. New Haven Ave. · on old U.S. 192</p>
-      <p class="tagline">Florida hand rolls by the bundle, natural or infused with good liquor. A short case of boutique cigars and the staples. And a lounge where the regulars know each other by name.</p>
+      <p class="tagline">Florida hand rolls by the bundle. A short case of boutique cigars and the staples. And a lounge where the regulars know each other by name.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="#hand-rolls">See the Hand Rolls</a>
         <a class="btn btn-line" href="#visit">Come See Us</a>
@@ -353,43 +359,26 @@
       <p class="label">The House Hand Rolls</p>
       <h2 class="title">Florida Hand Rolls,<br />by the Bundle</h2>
       <div class="rule"><span></span></div>
-      <p class="lede">Hand rolls are the heart of the shop. Take a bundle natural, or pick one infused with good liquor, and take it home or smoke one here in the lounge.</p>
+      <p class="lede">Hand rolls are the heart of the shop. Grab a bundle to take home, or smoke one here in the lounge.</p>
       <div class="rolls-grid">
         <article class="bundle natural reveal">
           <div class="band-top"><div class="kind">The House Roll</div><h3 class="gold-text">Natural</h3></div>
           <div class="body">
-            <div class="tags"><span class="tag">No infusion</span><span class="tag">Everyday</span></div>
-            <p>The plain hand roll. Just tobacco, rolled by hand. The one to start with.</p>
+            <div class="tags"><span class="tag">Everyday</span><span class="tag">By the bundle</span></div>
+            <p>The house hand roll. Just tobacco, rolled by hand, priced to smoke every day. Take a bundle home or light one here.</p>
             <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
           </div>
         </article>
-        <article class="bundle reveal">
-          <div class="band-top"><div class="kind">Infused</div><h3 class="gold-text">Bourbon</h3></div>
-          <div class="body">
-            <div class="tags"><span class="tag">Sweet</span><span class="tag">Oak</span><span class="tag">Vanilla</span></div>
-            <p>[Tasting notes.] A warm, sweet draw with oak on the finish. Pairs with a short pour of the same.</p>
-            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
-          </div>
-        </article>
-        <article class="bundle reveal">
-          <div class="band-top"><div class="kind">Infused</div><h3 class="gold-text">Dark Rum</h3></div>
-          <div class="body">
-            <div class="tags"><span class="tag">Molasses</span><span class="tag">Spice</span></div>
-            <p>[Tasting notes.] Molasses and a little spice. The Florida porch cigar.</p>
-            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
-          </div>
-        </article>
-        <article class="bundle reveal">
-          <div class="band-top"><div class="kind">Infused</div><h3 class="gold-text">Cognac</h3></div>
-          <div class="body">
-            <div class="tags"><span class="tag">Dried fruit</span><span class="tag">Smooth</span></div>
-            <p>[Tasting notes.] Smooth and a little fruity. The after-dinner bundle.</p>
-            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
-          </div>
-        </article>
+        <aside class="soon reveal">
+          <p class="soon-k">Coming Soon</p>
+          <h3 class="gold-text">Liquor-Infused Bundles</h3>
+          <div class="rule center"><span></span></div>
+          <p>We're working on hand-roll bundles infused with good liquor. They're not in the case yet. Ask at the counter or send us a note and we'll tell you when they land.</p>
+          <a class="btn btn-line" href="#visit" data-subject="Infused bundles: tell me when they land">Tell me when they land</a>
+        </aside>
       </div>
       <div class="rolls-note">
-        <p>Not sure which bundle? Come in and we'll light one for you to try. If you want something we don't have, ask about a special order.</p>
+        <p>Want to try one first? Come in and we'll light one for you. Looking for something we don't have? Ask about a special order.</p>
         <a class="btn btn-gold" href="#visit" data-subject="Hand-roll bundles">Ask about bundles</a>
       </div>
     </div>
@@ -405,7 +394,7 @@
         <p class="label">The Shop</p>
         <h2 class="title">Everybody's got<br />a seat here.</h2>
         <div class="rule"><span></span></div>
-        <p>Jimmy's is an old Florida hand-roll shop on an old Florida highway. <strong>The hand rolls come first</strong>: bundled, priced to smoke every day, and infused with good liquor if that's your thing.</p>
+        <p>Jimmy's is an old Florida hand-roll shop on an old Florida highway. <strong>The hand rolls come first</strong>: bundled and priced to smoke every day. Liquor-infused bundles are on the way.</p>
         <p>Around them we keep a short case: boutique makers we believe in and the staples regulars count on. Then there's the lounge, where the regulars know each other by name and there's no such thing as a dumb question about tobacco. New to cigars? Start with a hand roll. Been smoking for 30 years? Pull up a chair and tell us about it.</p>
         <a class="btn btn-gold" href="#hand-rolls">Pick a Bundle</a>
       </div>
@@ -563,7 +552,7 @@
 
   <footer>
     <div class="mark gold-text">Jimmy's</div>
-    <p class="caps">Florida Hand Rolls · Infused Bundles · Boutique Cigars</p>
+    <p class="caps">Florida Hand Rolls · Boutique Cigars · The Staples</p>
     <p class="small">1220 W. New Haven Ave. · West Melbourne, Fla. · Tobacco sales 21+ with valid ID</p>
     <p class="small">© 2026 Jimmy's Cigars</p>
   </footer>
