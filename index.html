@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jimmy's Cigars</title>
-  <meta name="description" content="Jimmy's Cigars — an old Florida hand-roll shop and cigar lounge on old U.S. 192 in West Melbourne, Fla. Home of the Daily News. Cars & Cigars coming in the new year." />
+  <meta name="description" content="Jimmy's Cigars — an old Florida hand-roll shop on old U.S. 192 in West Melbourne, Fla. Hand-roll bundles, natural or infused with liquor, plus boutique cigars and the staples. Cars & Cigars coming in the new year." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Oswald:wght@400;500;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -21,11 +21,11 @@
       --ink: #1A1614;
       --ink-soft: #4A403A;
       --chrome: #DADDE1;
-      /* Cars & Cigars ('50s accents) */
-      --teal: #2E8B87;
-      --teal-deep: #1F6663;
-      --coral: #D9502F;
-      --mustard: #F2B33D;
+      /* Cars & Cigars: '40s deco green, brick, ochre */
+      --teal: #3C5E50;
+      --teal-deep: #2A443A;
+      --coral: #A8432A;
+      --mustard: #D9A441;
 
       --script: 'Yellowtail', cursive;
       --caps: 'Oswald', 'Arial Narrow', sans-serif;
@@ -59,8 +59,8 @@
     .btn-gold:hover { box-shadow: 6px 6px 0 var(--ink); background: var(--gold-light); }
     .btn-line { border-color: var(--gold); color: var(--cream); }
     .btn-line:hover { background: rgba(201,161,74,.14); }
-    .btn-ink { background: var(--ink); color: var(--cream); box-shadow: 4px 4px 0 var(--coral); }
-    .btn-ink:hover { box-shadow: 6px 6px 0 var(--coral); }
+    .btn-ink { background: var(--cream); color: var(--ink); box-shadow: 4px 4px 0 var(--teal-deep); }
+    .btn-ink:hover { box-shadow: 6px 6px 0 var(--teal-deep); background: #fff; }
 
     /* NAV */
     .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--ink); border-bottom: 2px solid var(--gold); }
@@ -133,26 +133,52 @@
     .leaves i.half { background: linear-gradient(90deg, var(--maduro) 50%, rgba(107,74,43,.18) 50%); }
 
     /* CARS & CIGARS */
-    .cars { background: var(--teal); color: var(--cream); position: relative; overflow: hidden; padding-bottom: 0; }
-    .cars::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: #F6EFDF; clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 100%); }
-    .cars .wrap { position: relative; }
+    .cars { background: var(--teal); color: var(--cream); }
+    .cars-frame { border: 2px solid var(--mustard); outline: 1px solid var(--mustard); outline-offset: -9px; padding: 56px 40px 48px; }
     .cars-head { text-align: center; }
-    .pill { display: inline-block; background: #F6EFDF; color: var(--ink); font-family: var(--caps); font-weight: 700; font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; padding: 8px 22px; border-radius: 999px; transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink); }
-    .cars h2 { font-family: var(--script); font-weight: 400; font-size: clamp(4.4rem, 13vw, 8.5rem); line-height: .98; color: #F6EFDF; text-shadow: 5px 5px 0 var(--ink); transform: rotate(-4deg); margin: 22px 0 18px; }
-    .cars .strip { display: inline-block; background: var(--ink); color: var(--mustard); font-family: var(--caps); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; padding: 8px 22px; font-size: clamp(.8rem, 2.4vw, 1.1rem); }
-    .star { position: absolute; fill: var(--mustard); }
-    .car-stage { margin: 30px auto 0; max-width: 980px; position: relative; }
-    .car-stage svg { width: 100%; height: auto; }
-    .car-caption { text-align: center; color: #F6EFDF; font-style: italic; font-size: .95rem; margin-top: 2px; }
-    .cars-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; color: var(--ink); }
-    .info { background: var(--ink); color: #F6EFDF; border-radius: 26px; padding: 22px 20px; text-align: center; }
-    .info .k { font-family: var(--caps); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--mustard); font-size: .8rem; }
-    .info .v { font-family: var(--caps); font-weight: 700; text-transform: uppercase; font-size: 1.35rem; line-height: 1.2; margin-top: 6px; letter-spacing: .03em; }
-    .info .s { font-size: .92rem; margin-top: 6px; color: #E8DEC8; }
-    .cars-foot { text-align: center; padding: 40px 0 88px; color: var(--ink); }
-    .cars-foot .say { font-family: var(--script); font-size: clamp(2rem, 5vw, 2.8rem); color: var(--coral); line-height: 1.2; }
-    .cars-foot .btn { margin-top: 22px; }
-    .cars-foot .fine { font-family: var(--caps); letter-spacing: .2em; text-transform: uppercase; font-size: .75rem; margin-top: 22px; color: var(--ink-soft); }
+    .deco-label { display: flex; align-items: center; justify-content: center; gap: 16px; font-family: var(--caps); font-weight: 500; letter-spacing: .4em; text-transform: uppercase; font-size: .85rem; color: var(--mustard); }
+    .deco-label::before, .deco-label::after { content: ''; width: 64px; height: 7px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+    .cars h2 { font-family: var(--script); font-weight: 400; font-size: clamp(4rem, 12vw, 7.6rem); line-height: 1.02; color: var(--cream); text-shadow: 3px 3px 0 var(--teal-deep); transform: rotate(-4deg); margin: 14px 0 20px; }
+    .cars .strip { display: inline-block; color: var(--cream); font-family: var(--caps); font-weight: 700; letter-spacing: .32em; text-transform: uppercase; padding: 8px 22px; font-size: clamp(.8rem, 2.4vw, 1.05rem); border-top: 2px solid var(--mustard); border-bottom: 2px solid var(--mustard); }
+    .car-stage { margin: 34px auto 0; max-width: 940px; position: relative; }
+    .car-stage svg { width: 100%; height: auto; position: relative; }
+    .speed { position: absolute; right: -2%; top: 40%; width: 12%; display: grid; gap: 9px; }
+    .speed i { display: block; height: 3px; background: var(--mustard); opacity: .85; }
+    .speed i:nth-child(2) { width: 80%; margin-left: 20%; }
+    .speed i:nth-child(3) { width: 60%; margin-left: 40%; }
+    .road { height: 12px; border-top: 2px solid var(--cream); border-bottom: 2px solid var(--cream); margin-top: -10px; opacity: .5; }
+    .car-caption { text-align: center; color: #E3DCC8; font-style: italic; font-size: .95rem; margin-top: 12px; }
+    .cars-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    .info { background: var(--cream); color: var(--ink); padding: 22px 20px; text-align: center; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); }
+    .info .k { font-family: var(--caps); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--coral); font-size: .8rem; }
+    .info .v { font-family: var(--caps); font-weight: 700; text-transform: uppercase; font-size: 1.3rem; line-height: 1.2; margin-top: 6px; letter-spacing: .03em; }
+    .info .s { font-size: .92rem; margin-top: 6px; color: var(--ink-soft); }
+    .cars-foot { text-align: center; padding-top: 36px; }
+    .cars-foot .say { font-family: var(--script); font-size: clamp(2rem, 5vw, 2.8rem); color: var(--mustard); line-height: 1.2; }
+    .cars-foot .btn { margin-top: 20px; }
+    .cars-foot .fine { font-family: var(--caps); letter-spacing: .2em; text-transform: uppercase; font-size: .75rem; margin-top: 20px; color: #CFC8B4; }
+
+    /* HAND ROLLS */
+    .rolls { background: var(--paper); }
+    .rolls .rule { color: var(--oxblood); }
+    .rolls-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 44px; }
+    .bundle { background: #FFFCF5; border: 1px solid var(--ink); display: flex; flex-direction: column; }
+    .bundle .band-top { background: var(--oxblood); padding: 22px 14px 18px; text-align: center; border-bottom: 3px double var(--gold); position: relative; }
+    .bundle.natural .band-top { background: var(--maduro); }
+    .bundle .band-top::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(201,161,74,.6); pointer-events: none; }
+    .bundle .kind { font-family: var(--caps); font-weight: 500; font-size: .7rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-light); }
+    .bundle h3 { font-family: var(--script); font-weight: 400; font-size: 2.5rem; line-height: 1.15; padding: 0 4px 4px; }
+    .bundle .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .bundle .tag { color: var(--oxblood); }
+    .bundle p { font-size: .95rem; line-height: 1.55; color: var(--ink-soft); flex: 1; }
+    .bundle .meta { font-family: var(--caps); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; border-top: 1px solid rgba(26,22,20,.2); padding-top: 10px; display: flex; justify-content: space-between; gap: 8px; }
+    .rolls-note { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 22px; }
+    .rolls-note p { font-style: italic; max-width: 640px; }
+
+    .case-group { margin-top: 40px; }
+    .case-group h3.group { font-family: var(--caps); font-weight: 500; letter-spacing: .3em; text-transform: uppercase; font-size: .85rem; color: var(--maduro); display: flex; align-items: center; gap: 14px; }
+    .case-group h3.group::after { content: ''; flex: 1; height: 1px; background: rgba(107,74,43,.4); }
+    .case-group .brand-grid { margin-top: 18px; }
 
     /* LOUNGE */
     .lounge { background: var(--maduro); color: var(--cream); }
@@ -203,6 +229,7 @@
       .about-grid, .dn-grid, .visit-grid { grid-template-columns: 1fr; gap: 44px; }
       .brand-grid { grid-template-columns: 1fr 1fr; }
       .lounge-grid { grid-template-columns: 1fr 1fr; }
+      .rolls-grid { grid-template-columns: 1fr 1fr; }
       .photo { max-width: 440px; margin: 0 auto; }
     }
     @media (max-width: 760px) {
@@ -211,16 +238,16 @@
       .nav.open .nav-links { display: flex; }
       .nav-links a { display: block; padding: 14px 0; border-bottom: 1px solid rgba(242,232,213,.1); }
       .cars-info { grid-template-columns: 1fr; }
-      .cars::before { height: 58%; clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%); }
+      .cars-frame { padding: 40px 18px 36px; }
+      .speed { display: none; }
     }
     @media (max-width: 600px) {
       section { padding: 72px 0; }
       .hero { padding: 92px 14px 40px; }
       .hero-frame { padding: 44px 16px 40px; }
-      .brand-grid, .lounge-grid, .form { grid-template-columns: 1fr; }
+      .brand-grid, .lounge-grid, .form, .rolls-grid { grid-template-columns: 1fr; }
       .form-card { padding: 26px 20px; }
       .wrapper-card { grid-template-columns: 1fr; }
-      .star { display: none; }
     }
   </style>
 </head>
@@ -286,7 +313,6 @@
 <text x="408" y="214" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="7" letter-spacing="1.6" fill="#F2E8D5">CIGARS · FLORIDA HAND ROLLS</text>
 </symbol>
 
-    <symbol id="star4" viewBox="0 0 100 100"><path d="M50,0 L58,42 L100,50 L58,58 L50,100 L42,58 L0,50 L42,42 Z"/></symbol>
   </svg>
 
   <nav class="nav" id="nav">
@@ -296,9 +322,9 @@
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#shop">The Shop</a></li>
-        <li><a href="#daily-news">Daily News</a></li>
+        <li><a href="#hand-rolls">Hand Rolls</a></li>
         <li><a href="#brands">The Case</a></li>
+        <li><a href="#shop">The Shop</a></li>
         <li><a href="#cars" class="event">Cars &amp; Cigars</a></li>
         <li><a href="#visit">Visit</a></li>
       </ul>
@@ -310,17 +336,64 @@
       <p class="est">Est. Melbourne, Fla.</p>
       <h1 class="gold-text">Jimmy's</h1>
       <div class="rule center"><span></span></div>
-      <p class="descriptor">Cigars &amp; Florida Hand Rolls</p>
+      <p class="descriptor">Florida Hand Rolls &amp; Fine Cigars</p>
       <p class="addr">1220 W. New Haven Ave. · on old U.S. 192</p>
-      <p class="tagline">The neighborhood lounge where the regulars know each other by name. Pull up a chair, light one up, and stay a while.</p>
+      <p class="tagline">Florida hand rolls by the bundle, natural or infused with good liquor. A short case of boutique cigars and the staples. And a lounge where the regulars know each other by name.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#daily-news">Meet the Daily News</a>
+        <a class="btn btn-gold" href="#hand-rolls">See the Hand Rolls</a>
         <a class="btn btn-line" href="#visit">Come See Us</a>
       </div>
     </div>
   </header>
 
-  <div class="band">Coming in the new year: the first <a href="#cars">Cars &amp; Cigars</a> morning at the shop</div>
+  <div class="band">Florida hand rolls by the bundle · <a href="#cars">Cars &amp; Cigars</a> coming in the new year</div>
+
+  <section class="rolls" id="hand-rolls">
+    <div class="wrap">
+      <p class="label">The House Hand Rolls</p>
+      <h2 class="title">Florida Hand Rolls,<br />by the Bundle</h2>
+      <div class="rule"><span></span></div>
+      <p class="lede">Hand rolls are the heart of the shop. Take a bundle natural, or pick one infused with good liquor, and take it home or smoke one here in the lounge.</p>
+      <div class="rolls-grid">
+        <article class="bundle natural reveal">
+          <div class="band-top"><div class="kind">The House Roll</div><h3 class="gold-text">Natural</h3></div>
+          <div class="body">
+            <div class="tags"><span class="tag">No infusion</span><span class="tag">Everyday</span></div>
+            <p>The plain hand roll. Just tobacco, rolled by hand. The one to start with.</p>
+            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
+          </div>
+        </article>
+        <article class="bundle reveal">
+          <div class="band-top"><div class="kind">Infused</div><h3 class="gold-text">Bourbon</h3></div>
+          <div class="body">
+            <div class="tags"><span class="tag">Sweet</span><span class="tag">Oak</span><span class="tag">Vanilla</span></div>
+            <p>[Tasting notes.] A warm, sweet draw with oak on the finish. Pairs with a short pour of the same.</p>
+            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
+          </div>
+        </article>
+        <article class="bundle reveal">
+          <div class="band-top"><div class="kind">Infused</div><h3 class="gold-text">Dark Rum</h3></div>
+          <div class="body">
+            <div class="tags"><span class="tag">Molasses</span><span class="tag">Spice</span></div>
+            <p>[Tasting notes.] Molasses and a little spice. The Florida porch cigar.</p>
+            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
+          </div>
+        </article>
+        <article class="bundle reveal">
+          <div class="band-top"><div class="kind">Infused</div><h3 class="gold-text">Cognac</h3></div>
+          <div class="body">
+            <div class="tags"><span class="tag">Dried fruit</span><span class="tag">Smooth</span></div>
+            <p>[Tasting notes.] Smooth and a little fruity. The after-dinner bundle.</p>
+            <div class="meta"><span>Bundle of [#]</span><span>[$PRICE]</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="rolls-note">
+        <p>Not sure which bundle? Come in and we'll light one for you to try. If you want something we don't have, ask about a special order.</p>
+        <a class="btn btn-gold" href="#visit" data-subject="Hand-roll bundles">Ask about bundles</a>
+      </div>
+    </div>
+  </section>
 
   <section class="about" id="shop">
     <div class="wrap about-grid">
@@ -332,9 +405,9 @@
         <p class="label">The Shop</p>
         <h2 class="title">Everybody's got<br />a seat here.</h2>
         <div class="rule"><span></span></div>
-        <p>Jimmy's isn't a members-only club with a velvet rope. It's your neighborhood cigar lounge, where <strong>the regulars know each other by name</strong>, the humidor is always full, and there's no such thing as a dumb question about tobacco.</p>
-        <p>We carry boutique lines we actually love, cut the brands that don't earn their shelf space, and give you straight talk about what's in the case. New to cigars? We'll point you somewhere good. Been smoking for 30 years? Pull up a chair and tell us about it.</p>
-        <a class="btn btn-gold" href="#brands">See What's in the Case</a>
+        <p>Jimmy's is an old Florida hand-roll shop on an old Florida highway. <strong>The hand rolls come first</strong>: bundled, priced to smoke every day, and infused with good liquor if that's your thing.</p>
+        <p>Around them we keep a short case: boutique makers we believe in and the staples regulars count on. Then there's the lounge, where the regulars know each other by name and there's no such thing as a dumb question about tobacco. New to cigars? Start with a hand roll. Been smoking for 30 years? Pull up a chair and tell us about it.</p>
+        <a class="btn btn-gold" href="#hand-rolls">Pick a Bundle</a>
       </div>
     </div>
   </section>
@@ -380,37 +453,39 @@
 
   <section class="brands" id="brands">
     <div class="wrap">
-      <p class="label">What's in the Case</p>
-      <h2 class="title">Brands We Stand Behind</h2>
+      <p class="label">Next to the Hand Rolls</p>
+      <h2 class="title">Boutiques &amp; Staples</h2>
       <div class="rule"><span></span></div>
-      <p class="lede">We don't stock everything. We stock what we'd smoke ourselves.</p>
-      <div class="brand-grid" id="brand-grid"></div>
+      <p class="lede">We don't stock everything. A few boutique makers we believe in, and the staples you can count on.</p>
+      <div class="case-group"><h3 class="group">Boutique</h3><div class="brand-grid" id="grid-boutique"></div></div>
+      <div class="case-group"><h3 class="group">The Staples</h3><div class="brand-grid" id="grid-staple"></div></div>
     </div>
   </section>
 
   <section class="cars" id="cars">
-    <svg class="star" style="left:6%;top:120px;width:70px;height:70px" aria-hidden="true"><use href="#star4"/></svg>
-    <svg class="star" style="right:9%;top:70px;width:44px;height:44px;fill:#F6EFDF" aria-hidden="true"><use href="#star4"/></svg>
-    <svg class="star" style="right:5%;top:300px;width:58px;height:58px" aria-hidden="true"><use href="#star4"/></svg>
     <div class="wrap">
-      <div class="cars-head">
-        <span class="pill">The Inaugural</span>
-        <h2>Cars &amp; Cigars</h2>
-        <span class="strip">Chrome · Coffee · Cigars</span>
-      </div>
-      <div class="car-stage">
-        <svg viewBox="0 0 900 290" role="img" aria-label="Jimmy's 1949 Ford Tudor in black primer with gold-leaf Jimmy's lettering on the door" style="--body:#2A2B2E;--ww:#151515;--wheel:#1E1E1E"><use href="#ford49"/></svg>
-        <p class="car-caption">The shop '49 Tudor: black primer, gold leaf on the door.</p>
-      </div>
-      <div class="cars-info">
-        <div class="info reveal"><div class="k">When</div><div class="v">[Date TBA]<br />Early 2027</div><div class="s">Coffee at [time] · Cars at [time]</div></div>
-        <div class="info reveal"><div class="k">Where</div><div class="v">Jimmy's Cigars<br />1220 W. New Haven</div><div class="s">West Melbourne, Fla.</div></div>
-        <div class="info reveal"><div class="k">Who</div><div class="v">All Makes<br />&amp; Eras</div><div class="s">Hot rods, customs, classics, daily drivers</div></div>
-      </div>
-      <div class="cars-foot">
-        <p class="say">Park it. Light it. Talk shop.</p>
-        <a class="btn btn-ink" href="#visit" data-subject="Cars &amp; Cigars: save me a spot">Get the date first</a>
-        <p class="fine">Tobacco sales 21+ with valid ID</p>
+      <div class="cars-frame">
+        <div class="cars-head">
+          <p class="deco-label">The Inaugural</p>
+          <h2>Cars &amp; Cigars</h2>
+          <span class="strip">Chrome · Coffee · Hand Rolls</span>
+        </div>
+        <div class="car-stage">
+          <div class="speed" aria-hidden="true"><i></i><i></i><i></i></div>
+          <svg viewBox="0 0 900 290" role="img" aria-label="Jimmy's 1949 Ford Tudor in black primer with gold-leaf Jimmy's lettering on the door" style="--body:#2A2B2E;--ww:#151515;--wheel:#1E1E1E"><use href="#ford49"/></svg>
+          <div class="road" aria-hidden="true"></div>
+          <p class="car-caption">The shop '49 Tudor: black primer, gold leaf on the door.</p>
+        </div>
+        <div class="cars-info">
+          <div class="info reveal"><div class="k">When</div><div class="v">[Date TBA]<br />Early 2027</div><div class="s">Coffee at [time] · Cars at [time]</div></div>
+          <div class="info reveal"><div class="k">Where</div><div class="v">Jimmy's Cigars<br />1220 W. New Haven</div><div class="s">West Melbourne, Fla.</div></div>
+          <div class="info reveal"><div class="k">Who</div><div class="v">All Makes<br />&amp; Eras</div><div class="s">Hot rods, customs, classics, daily drivers</div></div>
+        </div>
+        <div class="cars-foot">
+          <p class="say">Park it. Light one. Talk shop.</p>
+          <a class="btn btn-ink" href="#visit" data-subject="Cars &amp; Cigars: save me a spot">Get the date first</a>
+          <p class="fine">Tobacco sales 21+ with valid ID</p>
+        </div>
       </div>
     </div>
   </section>
@@ -425,7 +500,7 @@
         <div class="perk reveal">
           <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="4" width="24" height="32" rx="1"/><path d="M8 14h24M8 24h24M28 18v2"/></svg>
           <h3>Walk-In Humidor</h3>
-          <p>Kept at 70°/70% and restocked regularly. Singles, boxes, samplers: come in and browse.</p>
+          <p>Kept at 70°/70%. Hand-roll bundles up front, boutiques and staples by the single or the box.</p>
         </div>
         <div class="perk reveal">
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8"/><path d="M5 20h30v8H5zM9 28v5M31 28v5"/></svg>
@@ -439,8 +514,8 @@
         </div>
         <div class="perk reveal">
           <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12l15-6 15 6v16l-15 6-15-6z"/><path d="M5 12l15 6 15-6M20 18v16"/></svg>
-          <h3>Special Orders</h3>
-          <p>Can't find it in the case? Ask. We'll chase it down or build you a box.</p>
+          <h3>Bundles &amp; Boxes</h3>
+          <p>Grab a bundle, take a box, or ask us to chase down something special.</p>
         </div>
       </div>
     </div>
@@ -469,12 +544,12 @@
 
       <div class="form-card reveal">
         <h3>Send us a message</h3>
-        <p class="lede">Special orders, questions about the case, Cars &amp; Cigars: whatever's on your mind.</p>
+        <p class="lede">Bundles, special orders, Cars &amp; Cigars: whatever's on your mind.</p>
         <form class="form" id="contact-form" action="https://formspree.io/f/xdaplyjz" method="POST">
           <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
           <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
           <div class="field"><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel" /></div>
-          <div class="field"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Special order, question, Cars &amp; Cigars…" /></div>
+          <div class="field"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Hand-roll bundles, special order, Cars &amp; Cigars…" /></div>
           <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
           <div class="form-submit">
             <button type="submit" class="btn btn-gold">Send It</button>
@@ -488,29 +563,27 @@
 
   <footer>
     <div class="mark gold-text">Jimmy's</div>
-    <p class="caps">Cigars &amp; Florida Hand Rolls · Home of the Daily News</p>
+    <p class="caps">Florida Hand Rolls · Infused Bundles · Boutique Cigars</p>
     <p class="small">1220 W. New Haven Ave. · West Melbourne, Fla. · Tobacco sales 21+ with valid ID</p>
     <p class="small">© 2026 Jimmy's Cigars</p>
   </footer>
 
   <script>
     const brands = [
-      { name: "Perdomo", origin: "Nicaragua", strength: 3.5, profile: ["Medium-Full", "Vanilla", "Leather"],
+      { name: "Perdomo", type: "staple", origin: "Nicaragua", strength: 3.5, profile: ["Medium-Full", "Vanilla", "Leather"],
         desc: "Nick Perdomo grows his own tobacco on family farms in Nicaragua: seed to smoke, no middleman. The 20th Anniversary and Habano lines stay fully stocked. Consistent, and priced for a cigar you'll come back to all week." },
-      { name: "My Father", origin: "Nicaragua", strength: 4.5, profile: ["Full", "Dark Leather", "Earth"],
+      { name: "My Father", type: "staple", origin: "Nicaragua", strength: 4.5, profile: ["Full", "Dark Leather", "Earth"],
         desc: "Pepin Garcia started rolling in his Miami garage and people lined up around the block. Le Bijou 1922 is a serious full-body smoke. If you haven't tried it, we'll fix that." },
-      { name: "Crux", origin: "Nicaragua", strength: 3, profile: ["Medium", "Pepper", "Toasted Wood"],
+      { name: "Crux", type: "boutique", origin: "Nicaragua", strength: 3, profile: ["Medium", "Pepper", "Toasted Wood"],
         desc: "A boutique house without much hype, which is part of why we like it. The Epicure and PB5 are regulars here: well-built sticks with real complexity at a fair price." },
-      { name: "Roma Craft Tobac", origin: "Nicaragua", strength: 4, profile: ["Full", "Rich", "Complex"],
+      { name: "Roma Craft Tobac", type: "boutique", origin: "Nicaragua", strength: 4, profile: ["Full", "Rich", "Complex"],
         desc: "Michael Sperlazza keeps Roma Craft intentionally small, and it shows. Intemperance and Neanderthal have loyal followings here for a reason." },
-      { name: "Ramon Bueso", origin: "Honduras", strength: 3, profile: ["Medium", "Nutty", "Smooth"],
+      { name: "Ramon Bueso", type: "boutique", origin: "Honduras", strength: 3, profile: ["Medium", "Nutty", "Smooth"],
         desc: "Honduras deserves more credit, and Ramon Bueso makes the case. Honest, well-made cigars. Genesis is the standout, the one you reach for on a regular Tuesday." },
-      { name: "The Daily News", origin: "Born in Melbourne, Fla.", strength: 2.5, profile: ["Everyday", "Smooth", "Reliable"], house: true,
-        desc: "Ours. Born right here at Jimmy's, now in shops across the country. Not too heavy, not too light, burns clean every time. The freshest supply is in the case where it started." }
     ];
 
     const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    document.getElementById('brand-grid').innerHTML = brands.map(b => {
+    const card = b => {
       const leaves = [1, 2, 3, 4, 5].map(n => `<i class="${b.strength >= n ? 'on' : b.strength >= n - 0.5 ? 'half' : ''}"></i>`).join('');
       return `<article class="brand reveal${b.house ? ' house' : ''}">
         <h3>${esc(b.name)}</h3>
@@ -519,7 +592,10 @@
         <p>${esc(b.desc)}</p>
         <div class="strength" aria-label="Strength ${b.strength} of 5">Strength <span class="leaves" aria-hidden="true">${leaves}</span></div>
       </article>`;
-    }).join('');
+    };
+    ['boutique', 'staple'].forEach(t => {
+      document.getElementById('grid-' + t).innerHTML = brands.filter(b => b.type === t).map(card).join('');
+    });
 
     // Reveal on scroll
     const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
